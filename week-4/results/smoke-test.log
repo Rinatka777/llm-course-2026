@@ -1,0 +1,36 @@
+2026-12-20T19:04:11Z
+bash run_smoke_test.sh ../week-2/configs/my-task.json
+Smoke test with the task ../week-2/configs/my-task.json
+Warm-up: 1 requests (not counted)
+concurrency   1: first token 2 ms, per token 1.2 ms, 1903 tokens/s
+concurrency   8: first token 6 ms, per token 1.2 ms, 6368 tokens/s
+Saved to results/smoke/hf/speed-summary.json
+accuracy (exact match) 100.0%, F1 100.0 on 100 examples (0 without a label), 0.0 s
+Saved to results/smoke/hf/eval-summary.json
+Warm-up: 1 requests (not counted)
+concurrency   1: first token 5 ms, per token 0.7 ms, 696 tokens/s
+concurrency   8: first token 5 ms, per token 0.7 ms, 4933 tokens/s
+Saved to results/smoke/vllm/speed-summary.json
+accuracy (exact match) 100.0%, F1 100.0 on 100 examples (0 without a label), 0.1 s
+Saved to results/smoke/vllm/eval-summary.json
+### Speed
+
+| Run | Model | Concurrency | First token (ms) | Per token (ms) | Tokens/s (all) |
+|---|---|---:|---:|---:|---:|
+| hf | mock | 1 | 2 | 1.20 | 1903 |
+| hf | mock | 8 | 6 | 1.20 | 6368 |
+| vllm | mock | 1 | 5 | 0.69 | 696 |
+| vllm | mock | 8 | 5 | 0.66 | 4933 |
+
+Medians over the requests; every request produced the same number of tokens.
+
+### Evaluation
+
+| Run | Accuracy / EM (%) | F1 | Examples | No label | Time (s) |
+|---|---:|---:|---:|---:|---:|
+| hf | 100.0 | 100.0 | 100 | 0 | 0.0 |
+| vllm | 100.0 | 100.0 | 100 | 0 | 0.1 |
+
+Speed numbers also saved to results/smoke/speed.csv
+Smoke checks passed.
+Local smoke test completed.

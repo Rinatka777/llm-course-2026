@@ -1,0 +1,5 @@
+{"ts": "2026-12-19T20:09:15Z", "script": "03_agent", "event": "run_start", "query": "Not A Real Paper q7w8e9r0"}
+{"ts": "2026-12-19T20:09:16Z", "script": "03_agent", "event": "generation", "step": 1, "model": "gemini-3.5-flash", "tool_calls": [{"id": "call_10220622419359960026", "name": "search_arxiv", "arguments": {"query": "Not A Real Paper q7w8e9r0"}}], "content": ""}
+{"ts": "2026-12-19T20:09:16Z", "script": "03_agent", "event": "tool", "step": 1, "name": "search_arxiv", "arguments": {"query": "Not A Real Paper q7w8e9r0"}, "observation": "No arXiv paper matched.", "chosen_by": "model"}
+{"ts": "2026-12-19T20:09:18Z", "script": "03_agent", "event": "generation", "step": 2, "model": "gemini-3.5-flash", "tool_calls": [], "content": "I could not find the paper \"Not A Real Paper q7w8e9r0\" on arXiv."}
+{"ts": "2026-12-19T20:09:18Z", "script": "03_agent", "event": "run_end", "stop_reason": "no_tool_call", "answer": "I could not find the paper \"Not A Real Paper q7w8e9r0\" on arXiv."}

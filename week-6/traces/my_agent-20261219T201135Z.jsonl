@@ -1,0 +1,2 @@
+{"ts": "2026-12-19T20:11:35Z", "script": "my_agent", "event": "run_start", "query": "summarize this in 5 words"}
+{"ts": "2026-12-19T20:11:35Z", "script": "my_agent", "event": "run_end", "stop_reason": "no_memory", "answer": "There is no paper yet."}

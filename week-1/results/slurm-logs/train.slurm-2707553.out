@@ -1,0 +1,24 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) csc-tools/default
+---------------------------------------------------------------------------------- 
+PyTorch version 2.13.0, machine learning library for Python.
+
+For more help see: https://docs.csc.fi/apps/pytorch/ 
+---------------------------------------------------------------------------------- 
+Traceback (most recent call last):
+  File "/scratch/project_2021893/shariful/llm-course-2026/week-1/train_tiny_gpt.py", line 243, in <module>
+    main()
+  File "/scratch/project_2021893/shariful/llm-course-2026/week-1/train_tiny_gpt.py", line 100, in main
+    metadata = json.loads((data_dir / "metadata.json").read_text(encoding="utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/smoke-tokens/metadata.json'
+srun: error: rg2101: task 0: Exited with exit code 1
+srun: Terminating StepId=2707553.0

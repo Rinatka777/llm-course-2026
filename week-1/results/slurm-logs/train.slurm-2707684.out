@@ -1,0 +1,19 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) csc-tools/default
+---------------------------------------------------------------------------------- 
+PyTorch version 2.13.0, machine learning library for Python.
+
+For more help see: https://docs.csc.fi/apps/pytorch/ 
+---------------------------------------------------------------------------------- 
+0.12M parameters | 256 tokens/step | 32 steps | cuda
+{"step": 1, "tokens": 256, "train_loss": 5.396458625793457, "learning_rate": 0.0005, "elapsed_seconds": 8.658846421865746, "tokens_per_second": 29.56513922611402}
+{"step": 5, "tokens": 1280, "train_loss": 5.192030906677246, "learning_rate": 0.0009901664203302125, "elapsed_seconds": 8.67457437585108, "tokens_per_second": 81383.75793784873}
+{"step": 10, "tokens": 2560, "train_loss": 5.043506622314453, "learning_rate": 0.0008844151714648274, "elapsed_seconds": 8.690976010868326, "tokens_per_second": 78041.00009871603, "valid_loss": 5.179993629455566}
+{"step": 15, "tokens": 3840, "train_loss": 5.009598255157471, "learning_rate": 0.0006890576474687264, "elapsed_seconds": 10.854347585933283, "tokens_per_second": 591.6690478664382}
+{"step": 20, "tokens": 5120, "train_loss": 4.857755661010742, "learning_rate": 0.00045643973913200836, "elapsed_seconds": 10.870756358839571, "tokens_per_second": 78007.05191729798, "valid_loss": 5.088636159896851}
+{"step": 25, "tokens": 6400, "train_loss": 4.864477157592773, "learning_rate": 0.00024889122713851394, "elapsed_seconds": 10.88914374797605, "tokens_per_second": 69612.92821397021}
+{"step": 30, "tokens": 7680, "train_loss": 4.797839164733887, "learning_rate": 0.00012202456766718092, "elapsed_seconds": 10.905258189886808, "tokens_per_second": 79431.85417705489, "valid_loss": 5.0727455615997314}
+{"step": 32, "tokens": 8192, "train_loss": 4.73003625869751, "learning_rate": 0.00010246514708427702, "elapsed_seconds": 10.914250015979633, "tokens_per_second": 142351.50755656473, "valid_loss": 5.069822311401367}
+Saved run to runs/smoke

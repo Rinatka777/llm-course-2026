@@ -194,7 +194,7 @@ class Task:
         self.name = config["task"].get("name", "task")
         # A QA task (our TyDi QA) has no labels: answers are spans scored with F1.
         self.labels: list[str] = list(config["task"].get("labels", []))
-        self.max_new_tokens = int(config.get("generation", {}).get("max_new_tokens", 32))
+        self.max_new_tokens = int(config.get("decoding", {}).get("max_new_tokens", 32))
         self.test_path = self.lab2_dir / config["data"]["test"]
         self.prompting = self._load_prompting()
 

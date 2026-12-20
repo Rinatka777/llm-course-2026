@@ -1,0 +1,41 @@
+== 1. validate() on hand-written calls
+search_arxiv {'query': 'Attention Is All You Need', 'max_results': 'three'}
+    -> Invalid arguments: max_results must be an integer from 1 to 5.
+search_arxiv {'query': 'Attention Is All You Need', 'max_results': 9}
+    -> Invalid arguments: max_results must be an integer from 1 to 5.
+search_arxiv {'query': 'Attention Is All You Need', 'max_results': 0}
+    -> Invalid arguments: max_results must be an integer from 1 to 5.
+search_arxiv {'query': 'Attention Is All You Need', 'max_results': True}
+    -> Invalid arguments: max_results must be an integer from 1 to 5.
+search_arxiv {'max_results': 3}
+    -> Invalid arguments: missing field query.
+search_arxiv {'query': '   '}
+    -> Invalid arguments: query must not be empty.
+search_arxiv {'query': 42}
+    -> Invalid arguments: query must be a string.
+search_arxiv {'query': 'x', 'year': 2017}
+    -> Invalid arguments: search_arxiv has no field year.
+search_arxiv 'not an object'
+    -> Invalid arguments: the tool arguments are not an object.
+search_books {'query': 'x'}
+    -> Unknown tool: search_books. Available tools: search_arxiv, search_web.
+search_arxiv {'query': 'Attention Is All You Need', 'max_results': '1'}
+    -> valid
+search_arxiv {'query': 'Attention Is All You Need', 'max_results': 3}
+    -> valid
+search_web {'query': 'Not A Real Paper q7w8e9r0'}
+    -> valid
+== 2. invalid argument, then repaired
+    step 1: search_arxiv {'query': 'Some Paper Title', 'max_results': 9} -> Invalid arguments: max_results must be an integer from 1 to 5.
+    step 2: search_arxiv {'query': 'Some Paper Title'} -> (stub result for 'Some Paper Title')
+    stop_reason: no_tool_call, answer: 'final answer'
+== 3. repeated call
+    step 1: search_arxiv {'query': 'Some Paper Title'} -> (stub result for 'Some Paper Title')
+repeated call: search_arxiv {"query": "Some Paper Title"}
+    stop_reason: repeated_call, answer: 'stopped: repeated call'
+== 4. step limit (4 different calls)
+    step 1: search_arxiv {'query': 'Some Paper Title 1'} -> (stub result for 'Some Paper Title 1')
+    step 2: search_arxiv {'query': 'Some Paper Title 2'} -> (stub result for 'Some Paper Title 2')
+    step 3: search_arxiv {'query': 'Some Paper Title 3'} -> (stub result for 'Some Paper Title 3')
+    step 4: search_arxiv {'query': 'Some Paper Title 4'} -> (stub result for 'Some Paper Title 4')
+    stop_reason: step_limit, answer: 'stopped: step limit'

@@ -1,0 +1,2 @@
+module python-pytorch/2.13 on Roihu (checked 2026-12-20, same module as job 4149165)
+sentence-transformers 5.7.0 | transformers 5.16.1 | torch 2.13.0+cu130 | numpy 2.5.2

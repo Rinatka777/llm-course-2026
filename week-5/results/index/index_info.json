@@ -1,0 +1,18 @@
+{
+  "passages": 3848,
+  "by_split": {
+    "train": 3076,
+    "dev": 343,
+    "test": 429
+  },
+  "embedding_dim": 768,
+  "max_seq_length": 384,
+  "truncated_passages": 47,
+  "median_tokens": 126,
+  "embedding_model": {
+    "id": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "similarity": "dot product of normalised embeddings (cosine)",
+    "batch_size": 64
+  }
+}

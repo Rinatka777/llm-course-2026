@@ -21,5 +21,5 @@ data:
 
 reproducibility:
   random_seed: 1234
-  environment_file: requirements.txt
+  environment_file: week-2/requirements.txt
   notes: "Dataset: google-research-datasets/tydiqa, config secondary_task, ids starting with 'english'."

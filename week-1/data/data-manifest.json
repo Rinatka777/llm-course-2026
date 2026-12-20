@@ -1,0 +1,21 @@
+{
+  "wikipedia": {
+    "dataset": "wikimedia/wikipedia",
+    "config": "20231101.fi",
+    "revision": "90f4255398cf28a623e5843079bd99bce484e8ba",
+    "max_articles": 50000,
+    "valid_fraction": 0.01,
+    "seed": 1234
+  },
+  "flores": {
+    "downloaded": true,
+    "dataset": "openlanguagedata/flores_plus",
+    "revision": "main",
+    "split": "devtest",
+    "languages": [
+      "eng_Latn",
+      "fin_Latn",
+      "deu_Latn"
+    ]
+  }
+}

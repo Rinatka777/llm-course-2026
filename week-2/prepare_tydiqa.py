@@ -52,9 +52,11 @@ def main():
     parser.add_argument("--tokenizer", default="Qwen/Qwen3.5-2B")
     parser.add_argument("--revision", default="15852e8c")
     parser.add_argument("--max-train-tokens", type=int, default=900)
+    # The dataset revision the splits in data/tydiqa/ were made from.
+    parser.add_argument("--dataset-revision", default="da78f23f9119363459acbaf46bf89426ff26c259")
     args = parser.parse_args()
 
-    data = load_dataset("google-research-datasets/tydiqa", "secondary_task")
+    data = load_dataset("google-research-datasets/tydiqa", "secondary_task", revision=args.dataset_revision)
     train = english(data["train"])
     test = english(data["validation"])
 

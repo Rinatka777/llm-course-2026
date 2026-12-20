@@ -1,0 +1,14 @@
+Qwen/Qwen3.5-2B@15852e8c, bytes per tensor group, from the safetensors header
+  2.747 GB  model.language_model
+  1.017 GB  model.language_model.embed_tokens
+  0.605 GB  model.visual.blocks
+  0.105 GB  mtp
+  0.050 GB  model.visual.merger
+  0.017 GB  mtp.fc.weight
+  0.005 GB  model.visual.pos_embed
+  0.003 GB  model.visual.patch_embed
+  0.000 GB  model.language_model.norm
+  0.000 GB  mtp.norm.weight
+  0.000 GB  mtp.pre_fc_norm_embedding.weight
+  0.000 GB  mtp.pre_fc_norm_hidden.weight
+  4.548 GB  total

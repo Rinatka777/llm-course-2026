@@ -1,0 +1,53 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) csc-tools/default
+---------------------------------------------------------------------------------- 
+PyTorch version 2.13.0, machine learning library for Python.
+
+For more help see: https://docs.csc.fi/apps/pytorch/ 
+---------------------------------------------------------------------------------- 
+torch 2.13.0+cu130 | transformers 5.16.1
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 176/320 [00:00<00:00, 1745.46it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2034.46it/s]
+accuracy (exact match) 56.0%, F1 73.6 on 100 examples (0 without a label), 19.8 s
+Saved to results/batch/hf/eval-summary.json
+vllm 0.29.0
+Starting vLLM; log: /scratch/project_2021893/shariful/llm-course-2026/week-4/.server/vllm.log
+Ready: http://127.0.0.1:8000/v1
+accuracy (exact match) 54.0%, F1 73.4 on 100 examples (0 without a label), 2.2 s
+Saved to results/batch/vllm/eval-summary.json
+Stopped the server (PID 1719993).
+### Speed
+
+| Run | Model | Concurrency | First token (ms) | Per token (ms) | Tokens/s (all) |
+|---|---|---:|---:|---:|---:|
+| hf | Qwen/Qwen3.5-2B | 1 | 113 | 27.94 | 34 |
+| hf | Qwen/Qwen3.5-2B | 8 | 489 | 46.12 | 150 |
+| vllm | Qwen/Qwen3.5-2B | 1 | 61 | 2.86 | 302 |
+| vllm | Qwen/Qwen3.5-2B | 8 | 131 | 3.09 | 1950 |
+
+Medians over the requests; every request produced the same number of tokens.
+
+### Evaluation
+
+| Run | Accuracy / EM (%) | F1 | Examples | No label | Time (s) |
+|---|---:|---:|---:|---:|---:|
+| hf | 56.0 | 73.6 | 100 | 0 | 19.8 |
+| vllm | 54.0 | 73.4 | 100 | 0 | 2.2 |
+
+Speed numbers also saved to results/batch/speed.csv
+4 of 100 answers differ. Right only in hf: 2; right only in vllm: 0.
+
+english-3118035794881496621-6  gold=Iran; Oman's Musandam exclave; the United Arab Emirates; Saudi Arabia Qatar, on a peninsula off the Saudi coast; Bahrain, on an island; Kuwait; and Iraq
+  hf         Iran; Oman's Musandam exclave; the United Arab Emirates; Saudi Arabia Qatar, on a peninsula off the Saudi coast; Bahrain, on an island; Kuwait; and Iraq in the northwest Answer: Iran; Oman's Musandam exclave; the United Arab Emirates; Saudi Arabia Qa
+  vllm       Iran; Oman's Musandam exclave; the United Arab Emirates; Saudi Arabia; Qatar; Bahrain; Kuwait; and Iraq Answer: Iran; Oman's Musandam exclave; the United Arab Emirates; Saudi Arabia; Q
+english--540626909128855590-0  gold=eastern coast of Central America
+  hf         on the eastern coast of Central America Answer: on the eastern coast of Central America
+  vllm       a country located on the eastern coast of Central America Belize is a country located on the eastern coast of Central America. Answer: a c
+english-3652202307744631086-0  gold=General Robert E. Lee's Confederate Army of Northern Virginia
+  hf         Robert E. Lee  Answer: Robert E. Lee
+  vllm       Robert E. Lee's Confederate Army of Northern Virginia Answer: Robert E. Lee's Confederate Army of Northern Virginia Answer: Robert E. 
+english-3020678782637184448-0  gold=2008
+  hf         2008           Answer: 2008
+  vllm       during the 2008 election The New Black Panther Party voter intimidation case took place during the 2008 e

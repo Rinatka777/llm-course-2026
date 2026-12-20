@@ -1,14 +1,14 @@
 {
-  "accuracy": 0.54,
+  "accuracy": 0.56,
   "backend": "hf",
-  "created_at": "2026-11-23T18:03:33.737930+00:00",
+  "created_at": "2026-12-20T09:05:20.700259+00:00",
   "examples": 100,
-  "f1": 0.7328362781600073,
+  "f1": 0.7358587342066284,
   "model": "Qwen/Qwen3.5-2B",
   "no_label": 0,
   "quantization": null,
   "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
-  "seconds": 17.21703896811232,
+  "seconds": 19.760939683998004,
   "task": "tydiqa-goldp-english",
   "task_config": "/scratch/project_2021893/shariful/llm-course-2026/week-2/configs/my-task.json"
 }
